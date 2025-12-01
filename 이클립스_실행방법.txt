@@ -1,0 +1,107 @@
+═══════════════════════════════════════════════════════
+Eclipse에서 JSP Analysis 프로젝트 실행하기
+═══════════════════════════════════════════════════════
+
+【 방법 1: 기존 프로젝트 Import 】
+
+1. Eclipse 실행
+
+2. File → Import 선택
+
+3. General → Existing Projects into Workspace 선택 → Next
+
+4. "Select root directory" 선택 후 Browse 클릭
+   → D:\GitHub\JspAnalysis\JspAnalysis 폴더 선택
+
+5. "JspAnalysis" 프로젝트가 체크되어 있는지 확인 → Finish
+
+6. 프로젝트가 Package Explorer에 나타남
+
+
+【 방법 2: 직접 프로젝트 생성 (Import가 안될 경우) 】
+
+1. File → New → Java Project
+
+2. Project name: JspAnalysis
+   → Finish
+
+3. 프로젝트 우클릭 → Properties
+
+4. Java Build Path → Source 탭
+   - "Add Folder" 클릭
+   - src/main/java 선택
+   - src/test/resources 선택
+
+5. OK 클릭
+
+
+【 실행 방법 】
+
+1. Package Explorer에서 다음 파일 찾기:
+   src/main/java → com.jspanalysis → JspAnalysisMain.java
+
+2. JspAnalysisMain.java 우클릭 → Run As → Run Configurations...
+
+3. Arguments 탭에서 "Program arguments"에 입력:
+
+   예제 1) 콘솔 출력
+   src/test/resources/sample.jsp
+
+   예제 2) HTML 보고서 생성
+   src/test/resources/sample.jsp html
+
+   예제 3) 모든 형식으로 출력
+   src/test/resources/sample.jsp all
+
+4. Apply → Run
+
+
+【 빠른 실행 (Run Configuration 설정 후) 】
+
+1. JspAnalysisMain.java 파일 선택
+
+2. Ctrl + F11 또는 상단 Run 버튼 클릭
+
+
+【 자신의 JSP 파일 분석하기 】
+
+1. 분석할 JSP 파일을 프로젝트에 복사하거나
+
+2. Run Configuration의 Program arguments에 절대 경로 입력:
+   C:\Users\YourName\Desktop\mypage.jsp html
+
+
+【 출력 확인 】
+
+- Console 탭: 분석 결과 및 진행 상황
+- HTML/Text 보고서: JSP 파일과 같은 폴더에 생성됨
+  (예: sample_report.html, sample_report.txt)
+
+
+【 주의사항 】
+
+1. Java 버전: JDK 8 이상 필요
+   - Window → Preferences → Java → Installed JREs 에서 확인
+
+2. 한글 인코딩: UTF-8 설정 권장
+   - Window → Preferences → General → Workspace
+   - Text file encoding: UTF-8 선택
+
+3. 콘솔 한글 깨짐 시:
+   - Run Configurations → Common 탭
+   - Console Encoding: UTF-8 선택
+
+
+【 문제 해결 】
+
+Q: 프로젝트에 빨간 X 표시가 있어요
+A: 프로젝트 우클릭 → Build Path → Configure Build Path
+   → Libraries 탭에서 JRE System Library 확인
+
+Q: 한글이 깨져요
+A: 모든 .java 파일을 UTF-8로 저장되었는지 확인
+   파일 우클릭 → Properties → Resource → Text file encoding: UTF-8
+
+Q: sample.jsp를 찾을 수 없다고 나와요
+A: src/test/resources/sample.jsp 파일이 있는지 확인
+   또는 절대 경로로 지정

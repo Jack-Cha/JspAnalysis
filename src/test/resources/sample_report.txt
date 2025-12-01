@@ -1,0 +1,67 @@
+================================================================================
+JSP 파일 분석 보고서
+================================================================================
+파일명: sample.jsp
+전체 라인 수: 100
+분석 일시: 2025-12-01 07:15:38
+================================================================================
+
+[ 요소별 통계 ]
+--------------------------------------------------------------------------------
+  EL 표현식                    :   9 개
+  JSTL 태그                   :   8 개
+  JSP 액션                    :   4 개
+  표현식                       :   3 개
+  Taglib 지시자                :   2 개
+  Page 지시자                  :   2 개
+  스크립틀릿                     :   1 개
+  주석                        :   1 개
+
+[ Import 목록 ]
+--------------------------------------------------------------------------------
+  java.util.*
+  java.sql.*
+
+[ Taglib URI 목록 ]
+--------------------------------------------------------------------------------
+  http://java.sun.com/jsp/jstl/core
+  http://java.sun.com/jsp/jstl/fmt
+
+[ 보안 이슈 ]
+--------------------------------------------------------------------------------
+  [경고] Line 47: 잠재적 XSS 취약점 - 사용자 입력이 인코딩 없이 출력됨: request.getParameter("userId")
+
+[ 상세 컴포넌트 목록 ]
+--------------------------------------------------------------------------------
+  Line    1 | Page 지시자             | language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"
+  Line    2 | Page 지시자             | import="java.util.*, java.sql.*"
+  Line    3 | Taglib 지시자           | uri="http://java.sun.com/jsp/jstl/core" prefix="c"
+  Line    4 | Taglib 지시자           | uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt"
+  Line   15 | 주석                   | 이것은 JSP 주석입니다
+  Line   15 | 스크립틀릿                | -- 이것은 JSP 주석입니다 --
+  Line   47 | 표현식                  | request.getParameter("userId")
+  Line   48 | 표현식                  | userName
+  Line   53 | EL 표현식               | sessionScope.user.name
+  Line   54 | EL 표현식               | param.searchKeyword
+  Line   56 | EL 표현식               | param.query
+  Line   61 | EL 표현식               | items
+  Line   61 | JSTL 태그              | c:forEach var="item" items="${items}"
+  Line   62 | EL 표현식               | item
+  Line   62 | JSTL 태그              | c:out value="${item}" /
+  Line   65 | EL 표현식               | not empty user
+  Line   65 | JSTL 태그              | c:if test="${not empty user}"
+  Line   66 | EL 표현식               | user.name
+  Line   66 | JSTL 태그              | c:out value="${user.name}" /
+  Line   69 | JSTL 태그              | c:choose 
+  Line   70 | EL 표현식               | user.role == 'admin'
+  Line   70 | JSTL 태그              | c:when test="${user.role == 'admin'}"
+  Line   73 | JSTL 태그              | c:otherwise 
+  Line   78 | EL 표현식               | now
+  Line   78 | JSTL 태그              | fmt:formatDate value="${now}" pattern="yyyy년 MM월 dd일" /
+  Line   83 | JSP 액션               | include page="header.jsp" /
+  Line   84 | JSP 액션               | useBean id="userBean" class="com.example.UserBean" scope="session" /
+  Line   85 | JSP 액션               | setProperty name="userBean" property="*" /
+  Line   86 | JSP 액션               | getProperty name="userBean" property="name" /
+  Line   97 | 표현식                  | new java.util.Date()
+
+================================================================================
