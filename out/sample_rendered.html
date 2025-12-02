@@ -1,0 +1,100 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>샘플 JSP 페이지</title>
+</head>
+<body>
+    <h1>JSP 분석 테스트 페이지</h1>
+
+    
+
+    <%
+        // 스크립틀릿 - 사용자 정보 조회
+        String userId = request.getParameter("userId");
+        String userName = request.getParameter("userName");
+
+        // 잠재적 SQL Injection 취약점 (보안 이슈로 감지되어야 함)
+        String query = "SELECT * FROM users WHERE id = '" + userId + "'";
+
+        int count = 0;
+        List<String> items = new ArrayList<>();
+        items.add("항목1");
+        items.add("항목2");
+        items.add("항목3");
+    %>
+
+    <%!
+        // 선언부 - 메소드 정의
+        public String formatDate(Date date) {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+            return sdf.format(date);
+        }
+
+        private int calculateTotal(int a, int b) {
+            return a + b;
+        }
+    %>
+
+    <div class="user-info">
+        <h2>사용자 정보</h2>
+        <!-- 잠재적 XSS 취약점 (보안 이슈로 감지되어야 함) -->
+        <p>사용자 ID: <span class="jsp-expression" style="color: #0066cc; font-weight: bold;">userId</span></p>
+        <p>사용자 이름: <span class="jsp-expression" style="color: #0066cc; font-weight: bold;">userName</span></p>
+    </div>
+
+    <div class="el-examples">
+        <h2>EL 표현식 예제</h2>
+        <p>세션 사용자: <span class="el-expression" style="color: #009900; font-weight: bold;">sessionScope.user.name</span></p>
+        <p>요청 파라미터: <span class="el-expression" style="color: #009900; font-weight: bold;">param.searchKeyword</span></p>
+        <!-- 잠재적 XSS 취약점 (EL에서도 감지되어야 함) -->
+        <p>검색어: <span class="el-expression" style="color: #009900; font-weight: bold;">param.query</span></p>
+    </div>
+
+    <div class="jstl-examples">
+        <h2>JSTL 예제</h2>
+        <c:forEach var="item" items="<span class="el-expression" style="color: #009900; font-weight: bold;">items</span>">
+            <c:out value="<span class="el-expression" style="color: #009900; font-weight: bold;">item</span>" />
+        </div>
+
+        <c:if test="<span class="el-expression" style="color: #009900; font-weight: bold;">not empty user</span>">
+            <p>로그인된 사용자: <c:out value="<span class="el-expression" style="color: #009900; font-weight: bold;">user.name</span>" /></p>
+        </div>
+
+        <div class="jstl-choose" style="margin: 10px 0;">
+            <c:when test="<span class="el-expression" style="color: #009900; font-weight: bold;">user.role == &#39;admin&#39;</span>">
+                <p>관리자 권한</p>
+            </div>
+            <div class="jstl-otherwise" style="border-left: 3px solid #999; padding-left: 10px; margin: 5px 0;"><small style="color: #999;">▼ 그 외</small><br>
+                <p>일반 사용자</p>
+            </div>
+        </div>
+
+        <fmt:formatDate value="<span class="el-expression" style="color: #009900; font-weight: bold;">now</span>" pattern="yyyy년 MM월 dd일" />
+    </div>
+
+    <div class="jsp-actions">
+        <h2>JSP 액션 태그</h2>
+        <div class="jsp-include" style="background-color: #f0f0f0; padding: 10px; border: 1px dashed #999; margin: 5px 0;"><small style="color: #666;">📄 포함: header.jsp</small></div>
+        
+        
+        <span class="jsp-property" style="color: #cc6600; font-weight: bold;">userBean.name</span>
+    </div>
+
+    <%
+        // 더 많은 스크립틀릿 코드
+        for (int i = 0; i < items.size(); i++) {
+            out.println("<li>" + items.get(i) + "</li>");
+        }
+    %>
+
+    <footer>
+        <p>현재 시간: <span class="jsp-expression" style="color: #0066cc; font-weight: bold;">현재시간</span></p>
+    </footer>
+</body>
+</html>

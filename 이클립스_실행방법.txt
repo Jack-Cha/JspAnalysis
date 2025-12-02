@@ -35,6 +35,30 @@ Eclipse에서 JSP Analysis 프로젝트 실행하기
 5. OK 클릭
 
 
+【 변경된 코드 반영하기 (중요!) 】
+
+새로운 기능이 추가되거나 코드가 변경된 경우:
+
+1. 프로젝트 새로고침 (Refresh)
+   - Package Explorer에서 프로젝트 우클릭
+   - Refresh (또는 F5 키) 선택
+   - 새로 추가된 파일들이 표시됩니다
+
+2. 프로젝트 클린 및 빌드
+   - 메뉴: Project → Clean...
+   - "JspAnalysis" 프로젝트 선택
+   - OK 클릭
+   - 자동으로 다시 빌드됩니다
+
+3. 빌드 확인
+   - Console 탭에서 에러 메시지 확인
+   - Problems 탭에서 컴파일 오류 확인
+
+※ 새로 추가된 파일들:
+  - com.jspanalysis.renderer.JspRenderer
+  - com.jspanalysis.renderer.HtmlToPngConverter
+
+
 【 실행 방법 】
 
 1. Package Explorer에서 다음 파일 찾기:
@@ -44,14 +68,28 @@ Eclipse에서 JSP Analysis 프로젝트 실행하기
 
 3. Arguments 탭에서 "Program arguments"에 입력:
 
+   [분석 보고서]
    예제 1) 콘솔 출력
    src/test/resources/sample.jsp
 
    예제 2) HTML 보고서 생성
    src/test/resources/sample.jsp html
 
-   예제 3) 모든 형식으로 출력
+   예제 3) 모든 보고서 형식으로 출력
    src/test/resources/sample.jsp all
+
+   [화면 렌더링 - NEW!]
+   예제 4) 렌더링된 HTML 생성
+   src/test/resources/sample.jsp render-html
+
+   예제 5) PNG 이미지 생성
+   src/test/resources/sample.jsp render-png
+
+   예제 6) HTML과 PNG 모두 생성
+   src/test/resources/sample.jsp render-all
+
+   ※ 주의: bin/sample.jsp가 아닌 src/test/resources/sample.jsp 사용
+            (bin은 컴파일된 .class 파일 저장 위치)
 
 4. Apply → Run
 
@@ -74,8 +112,19 @@ Eclipse에서 JSP Analysis 프로젝트 실행하기
 【 출력 확인 】
 
 - Console 탭: 분석 결과 및 진행 상황
-- HTML/Text 보고서: JSP 파일과 같은 폴더에 생성됨
-  (예: sample_report.html, sample_report.txt)
+
+- 분석 보고서 파일: JSP 파일과 같은 폴더에 생성됨
+  · sample_report.html - HTML 분석 보고서
+  · sample_report.txt - 텍스트 분석 보고서
+
+- 렌더링 파일: JSP 파일과 같은 폴더에 생성됨
+  · sample_rendered.html - 렌더링된 HTML (동적 요소가 색상으로 표시됨)
+  · sample_rendered.png - PNG 이미지 (1024x768 픽셀)
+
+※ 생성된 파일 확인하기
+  1. Package Explorer에서 프로젝트 우클릭 → Refresh (F5)
+  2. src/test/resources 폴더에서 생성된 파일 확인
+  3. HTML 파일: 더블클릭 → Open With → Web Browser
 
 
 【 주의사항 】
